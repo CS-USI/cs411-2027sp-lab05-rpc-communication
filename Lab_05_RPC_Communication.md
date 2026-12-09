@@ -27,7 +27,7 @@ Implement a small gRPC service whose network boundary remains visible. Trace one
 
 Make the wire boundary explicit.
 
-- Inspect the supplied `proto/service.proto`. In `Lab5_Analysis.md` or PDF, explain why `request_id`, `operation`, `amount`, `result`, and `status` are on the wire and identify which fields a retry must preserve.
+- Inspect the included `proto/service.proto`. In `Lab5_Analysis.md` or PDF, explain why `request_id`, `operation`, `amount`, `result`, and `status` are on the wire and identify which fields a retry must preserve.
 - Regenerate the Go client and server bindings using the command in the repository README. Confirm that `go test ./...` still compiles; commit the generated files in your repository.
 - Draw `Lab5_Sequence.pdf` or `.png` for one normal request and one delayed response. Label client call, generated stub, transport, server handler, state change, deadline, retry, and reply.
 
@@ -43,7 +43,7 @@ Preserve failure semantics.
 
 Test uncertainty rather than only success.
 
-- Use the supplied delayed-response test, which commits the first operation, delays its reply past the client deadline, then retries the same request ID. Do not hold the ledger mutex while delaying the response.
+- Use the included delayed-response test, which commits the first operation, delays its reply past the client deadline, then retries the same request ID. Do not hold the ledger mutex while delaying the response.
 - Run `go test ./...` and `go test -race ./...`; save complete commands and output in `Lab5_Terminal.txt`.
 - In the analysis, state what the client knows and does not know immediately after the timeout. Explain why one observed side effect, rather than two, supports the idempotency claim.
 
